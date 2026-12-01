@@ -252,3 +252,49 @@ body[data-market="shoes"] .mark{color:#d8c8ff;}
 @media(max-width:600px){body[data-scout="home"] .grid{grid-template-columns:1fr}body[data-scout="home"] .tool{min-height:0}body[data-scout="shoes"] main>header.hero{grid-template-columns:1fr;align-items:start}body[data-scout="shoes"] .shoe-row{grid-template-columns:1fr 1fr;gap:9px}body[data-scout="shoes"] .shoe-row button{justify-self:start}body[data-scout="vinyl"] .topbar .nav button{flex:0 0 auto}body[data-scout="vinyl"] .dashboard-hero{border-radius:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}body[data-scout] *,body[data-market] *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 body[data-scout="shoes"] .metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 24px}body[data-scout="shoes"] .metric{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;min-width:0;padding:17px 16px}@media(max-width:700px){body[data-scout="shoes"] .metrics{grid-template-columns:1fr}}
+
+/* One restrained Scout House theme across all markets. Logo styles and placement stay as they are. */
+body[data-scout],body[data-market]{
+  --ink:#202b29!important;--muted:#68746f!important;--line:#dfe6e2!important;--paper:#f5f7f6!important;
+  --accent:#3e6b5c!important;--accent-strong:#315747!important;--accent-wash:#edf4f0!important;--accent-rgb:62,107,92!important;
+  --green:#315747!important;--dark:#172a29!important;--gold:#c5ad7a!important;--red:#a55c58!important;
+  color:var(--ink)!important;background:#f5f7f6!important;background-image:none!important
+}
+body[data-scout] .bar,body[data-scout] .suitebar,body[data-market] .bar,body[data-scout="vinyl"] .topbar{background:#172a29!important;color:#f6f8f6!important;border-color:#ffffff18!important;box-shadow:0 5px 16px #16262112!important;backdrop-filter:none}
+body[data-scout] .nav a.active,body[data-scout] .suitenav a.active,body[data-market] nav a.active,body[data-scout="vinyl"] .topbar .nav button.active{background:#ffffff12!important;color:#fff!important;border-color:#ffffff20!important;box-shadow:inset 0 -2px #86b39f!important}
+body[data-scout] .nav a:hover,body[data-scout] .suitenav a:hover,body[data-market] nav a:hover,body[data-scout="vinyl"] .topbar .nav button:hover{background:#ffffff0c!important;color:#fff!important}
+body[data-scout] .hero,body[data-scout] main>header,body[data-market] .hero,body[data-scout="vinyl"] .dashboard-hero,body[data-scout="vinyl"] .view-hero{background:#fff!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:18px!important;box-shadow:0 4px 14px #172b4008!important}
+body[data-scout] .hero h1,body[data-scout] main>header h1,body[data-market] .hero h1{color:#202b29!important}
+body[data-scout] .hero p,body[data-scout] main>header p,body[data-market] .hero p{color:#68746f!important}
+body[data-scout] .hero .eyebrow,body[data-scout] main>header .eyebrow,body[data-market] .hero .eyebrow{color:#315747!important}
+body[data-scout] .hero::before,body[data-scout] .hero::after,body[data-market] .hero::before,body[data-market] .hero::after{display:none!important;content:none!important;animation:none!important}
+body[data-scout="home"] .tool[data-market],body[data-scout="home"] .tool[data-market] .icon{--accent:#3e6b5c!important;--accent-strong:#315747!important;--accent-wash:#edf4f0!important;--accent-rgb:62,107,92!important}
+body[data-scout] .tool,body[data-scout] .worker-card,body[data-scout] .panel,body[data-scout] .shop-panel,body[data-market] .panel,body[data-market] .listing,body[data-scout] .card,body[data-scout] .dashboard-card,body[data-scout] .compare-panel{background:#fff!important;border-color:#dfe6e2!important;box-shadow:0 4px 14px #172b4008!important}
+body[data-scout] .tool{border-radius:16px!important}
+body[data-scout] .tool::before{background:#3e6b5c!important}
+body[data-scout] .tool .icon,body[data-scout] .tool .pill,body[data-scout] .worker-pill,body[data-scout] .badge,body[data-market] .badge{background:#edf4f0!important;color:#315747!important;border-color:#dfe9e2!important}
+body[data-scout] .tool .go,body[data-scout] .tool .go span{color:#315747!important}
+body[data-scout] .eyebrow,body[data-scout] .worker-role,body[data-scout] .worker-card .worker-role{color:#315747!important}
+body[data-scout] .worker-state,body[data-scout] .status,body[data-scout] .tag,body[data-market] .tag{background:#edf4f0!important;color:#315747!important;border-color:#dfe9e2!important}
+body[data-scout] button,body[data-scout] .button,body[data-scout] .btn,body[data-market] button,body[data-market] .button,body[data-market] .btn{background:#315747!important;color:#fff!important;border-color:#315747!important;box-shadow:none!important;filter:none!important}
+body[data-scout] button:hover,body[data-scout] .button:hover,body[data-scout] .btn:hover,body[data-market] button:hover,body[data-market] .button:hover,body[data-market] .btn:hover{background:#254639!important;border-color:#254639!important}
+body[data-scout] button.secondary,body[data-scout] .secondary,body[data-scout] .feature-secondary,body[data-market] button.secondary,body[data-market] .secondary{background:#fff!important;color:#315747!important;border-color:#cfdcd4!important;box-shadow:none!important}
+body[data-scout="vinyl"] .topbar .nav button{background:transparent!important;color:#d6dfda!important;border-color:transparent!important;box-shadow:none!important}
+body[data-scout="vinyl"] .topbar .nav button.addRelease,body[data-scout="vinyl"] .topbar .nav button.addRelease.active{background:#315747!important;color:#fff!important;border-color:#315747!important}
+body[data-scout] input,body[data-scout] select,body[data-scout] textarea,body[data-market] input,body[data-market] select,body[data-market] textarea{color:#202b29!important;border-color:#d4ded8!important;background:#fff!important;box-shadow:none!important}
+body[data-scout] input:focus,body[data-scout] select:focus,body[data-scout] textarea:focus,body[data-market] input:focus,body[data-market] select:focus,body[data-market] textarea:focus{border-color:#7d9f8e!important;box-shadow:0 0 0 3px #3e6b5c18!important;outline:0}
+body[data-scout] .metric b,body[data-scout] .stat strong,body[data-scout] .price,body[data-scout] .shoe-numbers strong:not(.positive):not(.negative),body[data-market] .price{color:#315747!important}
+body[data-scout] .metric,body[data-scout] .stat,body[data-scout] .dashboard-stat,body[data-scout] .market-price,body[data-scout] .note,body[data-scout] .crewcallout{background:#fff!important;border-color:#dfe6e2!important;box-shadow:0 3px 12px #172b4006!important;color:#34423c!important}
+body[data-scout] .notice,body[data-scout] .worker-result,body[data-scout] .deal-chip,body[data-scout] .source-status,body[data-market] .source-status{background:#f0f4f1!important;color:#40594d!important;border-color:#dfe8e2!important}
+body[data-scout] .worker-result.good{background:#edf5ef!important;color:#315747!important;border-color:#dce9df!important}
+body[data-scout] .worker-result.warn{background:#f6f2e9!important;color:#756343!important;border-color:#ebe2d0!important}
+body[data-scout] .worker-result.bad{background:#f8eeee!important;color:#8a4947!important;border-color:#eddcdb!important}
+body[data-scout="pokemon"] .market-price:nth-child(n),body[data-scout="pokemon"] .market-price-grid,body[data-scout="pokemon"] .savedrow,body[data-scout="pokemon"] .selected-meta div,body[data-market="pokemon"] .badge{background:#fff!important;color:#315747!important;border-color:#dfe6e2!important}
+body[data-scout="pokemon"] .worker-card:nth-child(n) button{background:#315747!important;color:#fff!important;border-color:#315747!important}
+body[data-scout="pokemon"] .worker-card:nth-child(n) .worker-role{color:#315747!important}
+body[data-scout="shoes"] .shoe-numbers,body[data-scout="shoes"] .shoe-row,body[data-scout="shoes"] .empty{background:#fff!important;border-color:#dfe6e2!important}
+body[data-scout="shoes"] .shoe-numbers strong{color:#315747!important}
+body[data-scout] .foot,body[data-scout] .footer,body[data-scout] .small{color:#737e78!important}
+@media(min-width:801px){body[data-scout] .hero,body[data-market] .hero,body[data-scout] .metrics,body[data-scout] .worker-desk,body[data-scout] .panel,body[data-scout="home"] .tool{animation:none!important}}
+@media(prefers-reduced-motion:reduce){body[data-scout] *,body[data-market] *{animation-duration:.01ms!important;transition-duration:.01ms!important}}body[data-scout] .table th,body[data-scout] .table thead,body[data-market] .table th{background:#edf4f0!important;color:#315747!important;border-color:#dfe6e2!important}
+body[data-scout] .table,body[data-scout] .table td,body[data-scout] .table tr{background:#fff!important;color:#34423c!important;border-color:#dfe6e2!important}
