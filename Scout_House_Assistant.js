@@ -137,7 +137,7 @@
       status('Private AI and live search run in the local app', 'warn');
       feed.innerHTML = `<div class="sh-assist-public"><div class="sh-assist-public-icon">✦</div><strong>Use your private Scout House agent</strong><p>The GitHub website is a static page, so it can’t safely hold your AI or eBay keys. Open the local app to chat, search live eBay listings and keep your keys on this computer.</p><a class="sh-assist-local-link" href="http://127.0.0.1:8766/Live_Listing_Agent.html">Open local Scout House ↗</a></div>`;
       $('.sh-assist-settings-toggle').hidden = true;
-      $('.sh-assist-compose').hidden = true;
+      $('.sh-assist-compose-note').textContent = 'Type your request here to open it in the local agent on this computer.';
       return;
     }
     try {
