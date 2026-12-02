@@ -27,7 +27,7 @@ body[data-scout="shop"] h1{max-width:720px;font-size:clamp(36px,5.5vw,62px);colo
 @media(max-width:1200px){.task-row{grid-template-columns:repeat(4,minmax(90px,1fr))}.task-row label:first-child,.task-row label:nth-child(2){grid-column:span 2}.task-row .remove-task{grid-column:4;grid-row:1}}
 @media(max-width:760px){body[data-scout="shop"] .barinner{align-items:flex-start;flex-direction:column;gap:8px;padding:10px 14px}body[data-scout="shop"] .bar .nav{width:100%;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;white-space:nowrap}body[data-scout="shop"] .bar .nav::-webkit-scrollbar{display:none}body[data-scout="shop"] .bar .nav a{flex:0 0 auto;white-space:nowrap}}</style>
 <link rel="stylesheet" href="Scout_House_Professional.css?v=5">
-</head>
+<link rel="stylesheet" href="Scout_House_Assistant.css?v=1"></head>
 <body data-scout="shop">
 <div class="bar"><div class="barinner"><a class="brand" href="index.html"><span class="mark">S</span><span>SCOUT HOUSE</span></a><nav class="nav" aria-label="Scout tools"><a href="index.html">Home</a><a href="Garment_Deal_Desk.html">Garments</a><a href="Shoe_Deal_Scout.html">Shoes</a><a href="Vinyl_Record_Deal_Desk.html">Vinyl &amp; tapes</a><a href="Pokemon_Card_Scout.html">Pokémon cards</a><a class="active" href="Shop_Desk.html">Shop Desk</a><a href="Live_Listing_Agent.html">Live Agent</a></nav></div></div>
 <main class="wrap">
@@ -87,6 +87,6 @@ $('stockList').addEventListener('click',async e=>{const del=e.target.closest('[d
 $('exportStock').addEventListener('click',exportCSV);renderTasks();renderStock();if(localMode){refresh();setInterval(refresh,5000)}
 })();
 </script>
-</body>
+<script src="Scout_House_Assistant.js?v=1"></script></body>
 </html>
 
