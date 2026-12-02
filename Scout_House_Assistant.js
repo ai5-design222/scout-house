@@ -2,7 +2,7 @@
   if (document.getElementById('sh-assist-root')) return;
 
   const local = location.hostname === '127.0.0.1' || location.hostname === 'localhost';
-  const apiBase = local ? '' : 'http://127.0.0.1:8766';
+  const apiBase = local ? '' : 'http://127.0.0.1:8767';
   const root = document.createElement('div');
   root.id = 'sh-assist-root';
   root.innerHTML = `
@@ -19,16 +19,16 @@
       <div class="sh-assist-settings" aria-label="Agent settings">
         <p class="sh-assist-settings-title">Connect your services</p>
         <form class="sh-assist-settings-grid">
-          <label class="sh-full">eBay app ID<input name="ebayClientId" autocomplete="off" placeholder="Your eBay developer app ID"></label>
-          <label class="sh-full">eBay app secret<input name="ebayClientSecret" type="password" autocomplete="new-password" placeholder="Your eBay developer app secret"></label>
-          <label class="sh-full">AI API key<input name="aiApiKey" type="password" autocomplete="new-password" placeholder="Optional · enables open-ended chat and ranking"></label>
+          <label class="sh-full">eBay app ID (optional)<input name="ebayClientId" autocomplete="off" placeholder="Only needed to import listings into Scout"></label>
+          <label class="sh-full">eBay app secret (optional)<input name="ebayClientSecret" type="password" autocomplete="new-password" placeholder="Only needed to import listings into Scout"></label>
+          <label class="sh-full">AI API key<input name="aiApiKey" type="password" autocomplete="new-password" placeholder="Enables general chat and AI ranking"></label>
           <label class="sh-full">AI model<input name="aiModel" autocomplete="off" value="gpt-5-mini"></label>
           <div class="sh-full"><button class="sh-assist-save" type="submit">Save for this session</button><div class="sh-assist-settings-status" aria-live="polite"></div></div>
         </form>
-        <p class="sh-assist-note">Keys stay in this computer’s running Scout House server memory and clear when it stops. AI provider usage can have separate charges. Never share keys in chat.</p>
+        <p class="sh-assist-note">You can search eBay without app keys; searches open eBay in a new tab. Add eBay keys only to import listing cards into Scout. General AI chat needs an AI API key. Keys stay in this computer’s running server memory and clear when it stops. AI provider usage may have separate charges.</p>
       </div>
       <div class="sh-assist-feed" aria-live="polite" aria-relevant="additions text">
-        <div class="sh-assist-msg">Hi, I’m your Scout House helper. Ask me a question, get help with reselling, or say something like “find me winter coats under £30” and I’ll search live eBay UK listings.</div>
+        <div class="sh-assist-msg">Hi, I’m your Scout House helper. Ask a general question with your AI key, or ask for an item and I’ll open a live eBay UK search. eBay app keys are only needed to import listing cards into Scout.</div>
         <div class="sh-assist-suggestions">
           <button type="button" data-prompt="Find me winter coats under £30">Winter coats under £30</button>
           <button type="button" data-prompt="Find Nike trainers under £25">Trainers under £25</button>
@@ -37,7 +37,7 @@
       </div>
       <div class="sh-assist-compose">
         <form class="sh-assist-form"><textarea aria-label="Message Scout House assistant" maxlength="1200" placeholder="Ask anything, or tell Scout what to find…" rows="1"></textarea><button class="sh-assist-send" type="submit" aria-label="Send message">↑</button></form>
-        <div class="sh-assist-compose-note">Live sourcing searches eBay UK. Chat replies need your connected AI key.</div>
+        <div class="sh-assist-compose-note">eBay searches work without app keys · general AI chat needs an AI API key</div>
       </div>
     </section>`;
   document.body.appendChild(root);
@@ -125,6 +125,18 @@
     feed.scrollTop = feed.scrollHeight;
   }
 
+  function renderSearchLink(url) {
+    if (!/^https:\/\/www\.ebay\.co\.uk\/sch\/i\.html\?/i.test(String(url || ''))) return;
+    const link = document.createElement('a');
+    link.className = 'sh-assist-search-link';
+    link.href = url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = 'Open eBay UK results ↗';
+    feed.appendChild(link);
+    feed.scrollTop = feed.scrollHeight;
+  }
+
   async function readJson(url, options) {
     const response = await fetch(url, options);
     const data = await response.json().catch(() => ({ error: 'Scout House returned an unreadable response.' }));
@@ -135,17 +147,17 @@
   async function refreshStatus() {
     if (!local) {
       status('Private AI and live search run in the local app', 'warn');
-      feed.innerHTML = `<div class="sh-assist-public"><div class="sh-assist-public-icon">✦</div><strong>Use your private Scout House agent</strong><p>The GitHub website is a static page, so it can’t safely hold your AI or eBay keys. Open the local app to chat, search live eBay listings and keep your keys on this computer.</p><a class="sh-assist-local-link" href="http://127.0.0.1:8766/Live_Listing_Agent.html">Open local Scout House ↗</a></div>`;
+      feed.innerHTML = `<div class="sh-assist-public"><div class="sh-assist-public-icon">✦</div><strong>Use your private Scout House agent</strong><p>The GitHub website is a static page, so it can’t safely hold your AI or eBay keys. Open the local app to chat, search live eBay listings and keep your keys on this computer.</p><a class="sh-assist-local-link" href="http://127.0.0.1:8767/Live_Listing_Agent.html">Open local Scout House ↗</a></div>`;
       $('.sh-assist-settings-toggle').hidden = true;
       $('.sh-assist-compose-note').textContent = 'Type your request here to open it in the local agent on this computer.';
       return;
     }
     try {
       const data = await readJson(api('/api/status'));
-      const parts = ['eBay ' + (data.ebayReady ? 'connected' : 'needs setup'), 'AI ' + (data.aiReady ? 'connected' : 'needs setup')];
-      status(parts.join(' · '), data.ebayReady && data.aiReady ? 'ready' : 'warn');
+      const parts = ['AI ' + (data.aiReady ? 'connected' : 'key needed'), data.ebayReady ? 'eBay in-app listings connected' : 'eBay search links ready'];
+      status(parts.join(' · '), data.aiReady ? 'ready' : 'warn');
       if (!data.ebayReady || !data.aiReady) {
-        $('.sh-assist-settings-toggle').setAttribute('title', 'Add eBay and AI keys for full sourcing and chat');
+        $('.sh-assist-settings-toggle').setAttribute('title', 'AI key enables chat; eBay keys are optional for in-app listing cards');
       }
     } catch {
       status('Start the local Scout House server to connect', 'warn');
@@ -156,7 +168,7 @@
     const message = String(value || '').trim();
     if (!message || busy) return;
     if (!local) {
-      location.href = 'http://127.0.0.1:8766/Live_Listing_Agent.html?ask=' + encodeURIComponent(message);
+      location.href = 'http://127.0.0.1:8767/Live_Listing_Agent.html?ask=' + encodeURIComponent(message);
       return;
     }
     busy = true;
@@ -181,6 +193,9 @@
         source.textContent = 'Active asking prices only · search: ' + (data.query || message) + (data.checkedAt ? ' · ' + data.checkedAt : '');
         feed.appendChild(source);
         feed.scrollTop = feed.scrollHeight;
+      } else if (data.mode === 'search-link') {
+        status('eBay search ready · no app key needed', 'ready');
+        renderSearchLink(data.searchUrl);
       }
     } catch (error) {
       waiting.remove();
@@ -239,4 +254,3 @@
     history.replaceState(null, '', url);
   }
 })();
-
