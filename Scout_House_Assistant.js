@@ -25,10 +25,10 @@
           <label class="sh-full">AI model<input name="aiModel" autocomplete="off" value="gpt-5-mini"></label>
           <div class="sh-full"><button class="sh-assist-save" type="submit">Save for this session</button><div class="sh-assist-settings-status" aria-live="polite"></div></div>
         </form>
-        <p class="sh-assist-note">You can search eBay without app keys; searches open eBay in a new tab. Add eBay keys only to import listing cards into Scout. General AI chat needs an AI API key. Keys stay in this computer’s running server memory and clear when it stops. AI provider usage may have separate charges.</p>
+        <p class="sh-assist-note">Product searches work without API keys and open eBay in a new tab. eBay keys only add listing cards inside Scout. A separate AI key is only needed for general chat. Keys stay in this computer’s running server memory and clear when it stops.</p>
       </div>
       <div class="sh-assist-feed" aria-live="polite" aria-relevant="additions text">
-        <div class="sh-assist-msg">Hi, I’m your Scout House helper. Ask a general question with your AI key, or ask for an item and I’ll open a live eBay UK search. eBay app keys are only needed to import listing cards into Scout.</div>
+        <div class="sh-assist-msg">Tell me what item you want and your budget, and I’ll open matching eBay UK results. No API key is needed to search. General AI chat is optional and needs a separate AI key.</div>
         <div class="sh-assist-suggestions">
           <button type="button" data-prompt="Find me winter coats under £30">Winter coats under £30</button>
           <button type="button" data-prompt="Find Nike trainers under £25">Trainers under £25</button>
@@ -37,7 +37,7 @@
       </div>
       <div class="sh-assist-compose">
         <form class="sh-assist-form"><textarea aria-label="Message Scout House assistant" maxlength="1200" placeholder="Ask anything, or tell Scout what to find…" rows="1"></textarea><button class="sh-assist-send" type="submit" aria-label="Send message">↑</button></form>
-        <div class="sh-assist-compose-note">eBay searches work without app keys · general AI chat needs an AI API key</div>
+        <div class="sh-assist-compose-note">Search works without an API key · AI chat is optional</div>
       </div>
     </section>`;
   document.body.appendChild(root);
@@ -154,10 +154,10 @@
     }
     try {
       const data = await readJson(api('/api/status'));
-      const parts = ['AI ' + (data.aiReady ? 'connected' : 'key needed'), data.ebayReady ? 'eBay in-app listings connected' : 'eBay search links ready'];
-      status(parts.join(' · '), data.aiReady ? 'ready' : 'warn');
+      const parts = [data.ebayReady ? 'Live listing cards ready' : 'Product search ready', data.aiReady ? 'AI chat connected' : 'AI chat optional'];
+      status(parts.join(' · '), 'ready');
       if (!data.ebayReady || !data.aiReady) {
-        $('.sh-assist-settings-toggle').setAttribute('title', 'AI key enables chat; eBay keys are optional for in-app listing cards');
+        $('.sh-assist-settings-toggle').setAttribute('title', 'Search needs no API key; add keys only for in-app listings or general AI chat');
       }
     } catch {
       status('Start the local Scout House server to connect', 'warn');
