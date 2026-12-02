@@ -137,6 +137,23 @@
     feed.scrollTop = feed.scrollHeight;
   }
 
+  function publicEbaySearch(message) {
+    const source = String(message || '').trim();
+    const searchCue = /\b(find|search|scout|source|show|look for|buy|listing|listings|deal|deals)\b/i.test(source);
+    const hasBudget = /\b(?:under|below|up to|no more than|max(?:imum)?(?: spend)?(?: of)?)\s*£?\s*[\d,]+(?:\.\d{1,2})?/i.test(source);
+    const hasProduct = /\b(coats?|jackets?|clothes?|clothing|garments?|jumpers?|sweaters?|hoodies?|shirts?|jeans?|trainers?|sneakers?|shoes?|boots?|vinyl|records?|cassettes?|tapes?|pokemon|pokémon|cards?|games?|consoles?|books?|cameras?|watches?|bags?|laptops?|phones?|furniture|chairs?|bikes?|bicycles?|lego|toys?|collectibles?)\b/i.test(source);
+    if (!searchCue && !(hasBudget && hasProduct)) return null;
+    const budgetMatch = source.match(/\b(?:under|below|up to|no more than|max(?:imum)?(?: spend)?(?: of)?)\s*£?\s*([\d,]+(?:\.\d{1,2})?)/i);
+    let query = source;
+    if (budgetMatch) query = query.replace(budgetMatch[0], ' ');
+    query = query.replace(/\b(?:hey|please|can you|could you|would you|find me|search for|look for|source me|scout for|show me|find|search|scout|source|buy|get me|i need|i want|i'm looking for|im looking for|some|a few|the best|best deals on|for resale|to resell)\b/gi, ' ');
+    query = query.replace(/[£$€]\s*\d+(?:[.,]\d{1,2})?/g, ' ').replace(/\s+/g, ' ').trim().replace(/^[,.!?\s]+|[,.!?\s]+$/g, '');
+    if (query.length < 2) return null;
+    const params = new URLSearchParams({ _nkw: query });
+    if (budgetMatch) params.set('_udhi', Number(budgetMatch[1].replace(/,/g, '')).toFixed(2));
+    return { query, url: 'https://www.ebay.co.uk/sch/i.html?' + params.toString() };
+  }
+
   async function readJson(url, options) {
     const response = await fetch(url, options);
     const data = await response.json().catch(() => ({ error: 'Scout House returned an unreadable response.' }));
@@ -146,10 +163,10 @@
 
   async function refreshStatus() {
     if (!local) {
-      status('Private AI and live search run in the local app', 'warn');
-      feed.innerHTML = `<div class="sh-assist-public"><div class="sh-assist-public-icon">✦</div><strong>Use your private Scout House agent</strong><p>The GitHub website is a static page, so it can’t safely hold your AI or eBay keys. Open the local app to chat, search live eBay listings and keep your keys on this computer.</p><a class="sh-assist-local-link" href="http://127.0.0.1:8767/Live_Listing_Agent.html">Open local Scout House ↗</a></div>`;
+      status('Product search ready · no key needed', 'ready');
+      feed.innerHTML = `<div class="sh-assist-public"><div class="sh-assist-public-icon">✦</div><strong>Search eBay UK without a key</strong><p>Type an item and optional budget below. Scout opens matching eBay UK results for you. General AI chat is optional and uses the local app.</p><a class="sh-assist-local-link" href="http://127.0.0.1:8767/Live_Listing_Agent.html">Open Scout House chat ↗</a></div>`;
       $('.sh-assist-settings-toggle').hidden = true;
-      $('.sh-assist-compose-note').textContent = 'Type your request here to open it in the local agent on this computer.';
+      $('.sh-assist-compose-note').textContent = 'Product searches need no API key · general AI chat is optional';
       return;
     }
     try {
@@ -168,6 +185,14 @@
     const message = String(value || '').trim();
     if (!message || busy) return;
     if (!local) {
+      const search = publicEbaySearch(message);
+      if (search) {
+        addMessage(message, 'user');
+        textarea.value = '';
+        addMessage('Your eBay UK search is ready. No API key is needed to browse the results.');
+        renderSearchLink(search.url);
+        return;
+      }
       location.href = 'http://127.0.0.1:8767/Live_Listing_Agent.html?ask=' + encodeURIComponent(message);
       return;
     }
